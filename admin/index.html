@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Administración | Prefabricado Samuel</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <main id="login-view" class="auth">
+        <section class="auth-card">
+            <p class="eyebrow">Prefabricado Samuel</p>
+            <h1>Administración</h1>
+            <p class="muted">Entra con tu usuario administrador de Supabase.</p>
+
+            <form id="login-form">
+                <label>
+                    Correo
+                    <input type="email" name="email" autocomplete="username" required>
+                </label>
+
+                <label>
+                    Contraseña
+                    <input type="password" name="password" autocomplete="current-password" required>
+                </label>
+
+                <p id="login-error" class="error" role="alert" hidden></p>
+
+                <button class="btn btn-primary" type="submit">Entrar</button>
+            </form>
+
+            <p id="config-hint" class="notice" hidden></p>
+
+            <a class="back-link" href="../index.html">← Volver al sitio</a>
+        </section>
+    </main>
+
+    <!-- PANEL -->
+    <div id="app-view" hidden>
+
+        <header class="admin-header">
+            <div class="admin-brand">
+                <strong>Prefabricado Samuel</strong>
+                <span>Panel de contenido</span>
+            </div>
+
+            <div class="admin-user">
+                <span id="user-email" class="muted"></span>
+                <a class="btn btn-ghost" href="../index.html" target="_blank" rel="noopener noreferrer">Ver sitio</a>
+                <button class="btn btn-ghost" id="logout" type="button">Salir</button>
+            </div>
+        </header>
+
+        <nav class="admin-tabs" aria-label="Secciones del panel">
+            <button type="button" data-tab="models" class="is-active">Modelos</button>
+            <button type="button" data-tab="projects">Trabajos</button>
+            <button type="button" data-tab="promotions">Promociones</button>
+            <button type="button" data-tab="settings">Ajustes</button>
+        </nav>
+
+        <main id="panel" class="admin-panel">
+            <p class="muted">Cargando contenido…</p>
+        </main>
+
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="admin.js"></script>
+
+</body>
+</html>
