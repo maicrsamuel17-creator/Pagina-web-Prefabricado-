@@ -1,11 +1,39 @@
+/* ==========================================================================
+   Prefabricado Samuel — hoja de estilos única
+   Sitio estático: editar directamente, sin build ni preprocesador.
+   ========================================================================== */
+
+:root {
+    --color-navy: #263746;
+    --color-navy-dark: #17232d;
+    --color-gold: #c58b36;       /* acento decorativo */
+    --color-gold-dark: #a06a1e;  /* fondo de botón con texto blanco (4.6:1) */
+    --color-gold-text: #8a5a18;  /* texto dorado sobre fondo claro (5.9:1) */
+    --color-price: #b47b2b;
+    --color-bg: #f5f5f5;
+    --color-surface: #ffffff;
+    --color-band: #e9edf0;
+    --color-text: #222222;
+    --color-muted: #5f5f5f;
+    --color-line: #dde3e8;
+
+    --radius-sm: 5px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-card: 0 3px 12px rgba(0, 0, 0, 0.10);
+
+    --header-height: 79px;
+    --font-sans: Arial, Helvetica, sans-serif;
+    --transition: 0.3s ease;
+}
 
 
 /* CONFIGURACIÓN GENERAL */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 html {
@@ -13,13 +41,28 @@ html {
 }
 
 body {
-    background: #f5f5f5;
-    color: #222;
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-text);
     line-height: 1.6;
 }
 
+img {
+    display: block;
+    max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
 section {
-    scroll-margin-top: 85px;
+    scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
 }
 
 /* COLORES PRINCIPALES */
@@ -34,28 +77,30 @@ section {
 }
 
 /* ENCABEZADO */
+
 header {
-    background: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     position: sticky;
     top: 0;
     z-index: 100;
+    background: var(--color-surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     max-width: 1200px;
     margin: auto;
     padding: 12px 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
 }
 
 .marca {
     display: flex;
     align-items: center;
     gap: 12px;
+    color: var(--color-navy);
     font-size: 20px;
     font-weight: bold;
     color: var(--azul);
@@ -69,15 +114,16 @@ header {
 
 .nav-links {
     display: flex;
-    list-style: none;
     gap: 25px;
+    list-style: none;
 }
 
 .nav-links a {
     text-decoration: none;
     color: var(--azul);
     font-weight: bold;
-    transition: 0.3s;
+    text-decoration: none;
+    transition: color var(--transition);
 }
 
 .nav-links a:hover {
@@ -85,6 +131,7 @@ header {
 }
 
 /* INICIO */
+
 .hero {
     min-height: 450px;
     background: linear-gradient(
@@ -96,21 +143,39 @@ header {
     background-size: cover;
     background-position: center;
     display: flex;
-    justify-content: center;
     align-items: center;
-    text-align: center;
-    color: white;
+    justify-content: center;
+    min-height: 450px;
     padding: 40px 20px;
+    overflow: hidden;
+    background: #333;
+    color: #fff;
+    text-align: center;
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.65);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
 }
 
 .hero-content h1 {
-    font-size: 42px;
     margin-bottom: 15px;
+    font-size: 42px;
 }
 
 .hero-content p {
-    font-size: 19px;
     margin-bottom: 25px;
+    font-size: 19px;
 }
 
 .cta-button {
@@ -118,10 +183,12 @@ header {
     background: var(--dorado);
     color: white;
     padding: 12px 30px;
-    border-radius: 5px;
-    text-decoration: none;
+    border-radius: var(--radius-sm);
+    background: var(--color-gold-dark);
+    color: #fff;
     font-weight: bold;
-    transition: 0.3s;
+    text-decoration: none;
+    transition: background var(--transition);
 }
 
 .cta-button:hover {
@@ -129,8 +196,8 @@ header {
     transform: translateY(-2px);
 }
 
-/* PLANOS DESTACADOS */
-.destacados {
+.destacados,
+.catalogo {
     max-width: 1200px;
     margin: auto;
     padding: 60px 25px;
@@ -139,7 +206,6 @@ header {
 
 .destacados h2,
 .catalogo h2 {
-    font-size: 30px;
     margin-bottom: 35px;
     color: var(--azul);
 }
@@ -151,10 +217,6 @@ header {
 }
 
 .destacado-card {
-    background: white;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
     padding-bottom: 25px;
     transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -176,24 +238,28 @@ header {
 }
 
 .descripcion {
-    color: #666;
     padding: 0 15px;
+    color: var(--color-muted);
 }
 
 .precio {
     color: var(--dorado-oscuro);
     font-size: 20px;
     font-weight: bold;
-    margin: 10px 0;
 }
 
-.destacado-card a {
+.destacado-card a,
+.plano-card a,
+.contacto-card a,
+.cajon-card a {
     display: inline-block;
     background: var(--azul);
     color: white;
     text-decoration: none;
-    padding: 9px 22px;
-    border-radius: 5px;
+    transition: background var(--transition);
+}
+
+.destacado-card a {
     margin-top: 15px;
     transition: 0.3s;
 }
@@ -203,8 +269,8 @@ header {
 }
 
 /* PRESENTACIÓN DE PLANOS */
+
 .presentacion {
-    text-align: center;
     padding: 55px 20px;
     background: var(--gris-seccion);
 }
@@ -213,28 +279,25 @@ header {
     font-size: 30px;
     color: var(--azul);
     margin-bottom: 10px;
+    color: var(--color-navy);
+    font-size: 30px;
 }
 
 .presentacion p {
     margin-bottom: 25px;
-    color: #555;
+    color: var(--color-muted);
 }
 
 .presentacion img {
     width: 100%;
     max-width: 850px;
     height: 350px;
+    margin: auto;
+    border-radius: var(--radius-md);
     object-fit: cover;
-    border-radius: 10px;
 }
 
 /* CATÁLOGO */
-.catalogo {
-    max-width: 1200px;
-    margin: auto;
-    padding: 60px 25px;
-    text-align: center;
-}
 
 .planos-container {
     display: grid;
@@ -244,7 +307,6 @@ header {
 }
 
 .plano-card {
-    background: white;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
@@ -260,12 +322,13 @@ header {
 .plano-card h3 {
     color: var(--azul);
     margin: 15px 0 8px;
+    color: var(--color-navy);
     font-size: 21px;
 }
 
 .plano-card p {
     margin: 8px 0;
-    color: #555;
+    color: var(--color-muted);
 }
 
 .plano-card .precio {
@@ -277,9 +340,6 @@ header {
 .plano-card img {
     width: 100%;
     height: 230px;
-    object-fit: contain;
-    background: #f1f1f1;
-    border-radius: 7px;
     margin-bottom: 12px;
 }
 
@@ -299,9 +359,11 @@ header {
 }
 
 /* CONTACTO */
+
 .contacto {
     background: var(--gris-seccion);
     padding: 55px 20px;
+    background: var(--color-band);
     text-align: center;
 }
 
@@ -309,33 +371,21 @@ header {
     color: var(--azul);
     font-size: 30px;
     margin-bottom: 10px;
+    color: var(--color-navy);
+    font-size: 30px;
 }
 
 .contacto > p {
     margin-bottom: 25px;
-    color: #555;
+    color: var(--color-muted);
 }
 
-.contacto form {
-    max-width: 550px;
-    margin: 0 auto 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.contacto input,
-.contacto textarea {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 15px;
-}
-
-.contacto textarea {
-    min-height: 130px;
-    resize: vertical;
+.contacto-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 35px auto 0;
 }
 
 .contacto button {
@@ -353,20 +403,17 @@ header {
     background: var(--dorado);
 }
 
-/* MAPA */
-.mapa iframe {
-    width: 100%;
-    max-width: 750px;
-    height: 350px;
-    border: 0;
-    border-radius: 10px;
+.contacto-card p {
+    margin-bottom: 18px;
+    color: var(--color-muted);
 }
 
 /* WHATSAPP */
+
 .whatsapp {
     position: fixed;
-    bottom: 20px;
     right: 20px;
+    bottom: 20px;
     z-index: 1000;
 }
 
@@ -374,14 +421,11 @@ header {
     width: 55px;
     height: 55px;
     object-fit: contain;
-    transition: transform 0.3s;
-}
-
-.whatsapp img:hover {
-    transform: scale(1.1);
+    transition: transform var(--transition);
 }
 
 /* PIE DE PÁGINA */
+
 footer {
     background: var(--azul-oscuro);
     color: white;
@@ -447,21 +491,21 @@ footer {
 }
 
 /* TRABAJOS REALIZADOS */
+
 .trabajos {
     padding: 60px 20px;
+    background: var(--color-bg);
     text-align: center;
-    background: #f5f5f5;
 }
 
 .trabajos h2 {
-    font-size: 30px;
     margin-bottom: 10px;
     color: var(--azul);
 }
 
 .trabajos > p {
     margin-bottom: 30px;
-    color: #666;
+    color: var(--color-muted);
 }
 
 .trabajos-container {
@@ -473,8 +517,6 @@ footer {
 }
 
 .trabajo-card {
-    background: white;
-    border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
     transition: transform 0.3s, box-shadow 0.3s;
@@ -497,25 +539,11 @@ footer {
 }
 
 .trabajo-card p {
-    color: #777;
     padding-bottom: 18px;
+    color: var(--color-muted);
 }
 
-/* TRABAJOS EN CELULARES */
-@media (max-width: 450px) {
-    .trabajos h2 {
-        font-size: 25px;
-    }
-}
-
-/* CONTACTO ACTUALIZADO */
-.contacto-info {
-    max-width: 1100px;
-    margin: 35px auto 0;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
+/* CAJONES DE CASA SIN DIVISIONES */
 
 .contacto-card {
     background: white;
@@ -535,9 +563,11 @@ footer {
     margin-bottom: 12px;
 }
 
-.contacto-card p {
-    color: #666;
-    margin-bottom: 18px;
+.cajones-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 350px));
+    justify-content: center;
+    gap: 25px;
 }
 
 .contacto-card a {
@@ -554,34 +584,34 @@ footer {
     background: var(--dorado);
 }
 
-/* CONTACTO EN CELULARES */
-@media (max-width: 768px) {
-    .contacto-info {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.cajon-card h3 {
+    margin: 18px 10px 8px;
+    color: var(--color-navy);
+    font-size: 22px;
 }
 
-@media (max-width: 450px) {
-    .contacto-info {
-        grid-template-columns: 1fr;
-    }
+.cajon-card p {
+    margin-bottom: 15px;
+    padding: 0 15px;
+    color: var(--color-muted);
 }
 
 /* PROMOCIONES */
+
 .promociones {
     padding: 65px 20px;
     background: linear-gradient(135deg, var(--azul), var(--azul-oscuro));
 }
 
 .promociones-contenido {
-    max-width: 1100px;
-    margin: auto;
-    padding: 30px;
     display: flex;
     align-items: center;
     gap: 35px;
-    background: #ffffff;
-    border-radius: 14px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
 }
 
@@ -593,9 +623,8 @@ footer {
 .promocion-imagen img {
     width: 100%;
     height: 350px;
+    border-radius: var(--radius-md);
     object-fit: cover;
-    display: block;
-    border-radius: 10px;
 }
 
 .promocion-texto {
@@ -622,7 +651,7 @@ footer {
 
 .promocion-texto p {
     margin-bottom: 25px;
-    color: #555555;
+    color: var(--color-muted);
     line-height: 1.6;
 }
 
@@ -634,7 +663,8 @@ footer {
     color: #ffffff;
     text-decoration: none;
     font-weight: bold;
-    transition: 0.3s ease;
+    text-decoration: none;
+    transition: background var(--transition), transform var(--transition);
 }
 
 .promocion-boton:hover {
@@ -648,48 +678,35 @@ footer {
         padding: 40px 15px;
     }
 
-    .promociones-contenido {
-        flex-direction: column;
-        padding: 20px;
+    .destacado-card:hover,
+    .contacto-card:hover,
+    .trabajo-card:hover,
+    .cajon-card:hover {
+        transform: translateY(-5px);
     }
 
-    .promocion-imagen img {
-        height: 230px;
+    .destacado-card a:hover,
+    .plano-card a:hover,
+    .contacto-card a:hover,
+    .cajon-card a:hover {
+        background: var(--color-gold-dark);
+    }
+
+    .cta-button:hover,
+    .promocion-boton:hover {
+        background: var(--color-gold-dark);
+    }
+
+    .promocion-boton:hover {
+        transform: translateY(-2px);
+    }
+
+    .whatsapp img:hover {
+        transform: scale(1.1);
     }
 }
 
-/* VIDEO DE FONDO PRINCIPAL */
-.hero {
-    position: relative;
-    overflow: hidden;
-    background-image: none !important;
-    background-color: #333;
-}
-
-.hero-video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-    filter: brightness(0.65);
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-}
-
-/* CAJONES DE CASA SIN DIVISIONES */
-.cajones {
-    max-width: 1200px;
-    margin: auto;
-    padding: 60px 25px;
-    text-align: center;
-    background: #f5f5f5;
-}
+/* ADAPTACIÓN A TABLETS Y CELULARES */
 
 .cajones h2 {
     font-size: 30px;
@@ -697,17 +714,23 @@ footer {
     color: var(--azul);
 }
 
-.cajones > p {
-    color: #666;
-    margin-bottom: 35px;
-}
+    html.js .menu-toggle {
+        display: inline-flex;
+    }
 
-.cajones-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 350px));
-    justify-content: center;
-    gap: 25px;
-}
+    html.js .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 6px 20px 14px;
+        border-top: 1px solid var(--color-line);
+        background: var(--color-surface);
+        box-shadow: 0 12px 18px rgba(0, 0, 0, 0.12);
+    }
 
 .cajon-card {
     background: white;
@@ -723,12 +746,9 @@ footer {
     box-shadow: 0 8px 20px rgba(38, 55, 70, 0.16);
 }
 
-.cajon-card img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    display: block;
-}
+    html.js .nav-links li:last-child a {
+        border-bottom: 0;
+    }
 
 .cajon-card h3 {
     color: var(--azul);
@@ -736,10 +756,16 @@ footer {
     margin: 18px 10px 8px;
 }
 
-.cajon-card p {
-    color: #666;
-    padding: 0 15px;
-    margin-bottom: 15px;
+    html:not(.js) .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 16px;
+        font-size: 14px;
+    }
+
+    html:not(.js) {
+        --header-height: 150px;
+    }
 }
 
 .cajon-card a {
@@ -859,12 +885,63 @@ footer {
 
 /* CAJONES EN CELULARES */
 @media (max-width: 450px) {
+    .marca {
+        font-size: 17px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        font-size: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .destacados h2,
+    .catalogo h2,
+    .presentacion h2,
+    .contacto h2,
+    .trabajos h2,
     .cajones h2 {
         font-size: 25px;
     }
 
+    .contacto-info {
+        grid-template-columns: 1fr;
+    }
+
     .cajon-card img {
         height: 220px;
+    }
+
+    html:not(.js) {
+        --header-height: 190px;
+    }
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    .destacado-card:hover,
+    .contacto-card:hover,
+    .trabajo-card:hover,
+    .cajon-card:hover,
+    .promocion-boton:hover,
+    .whatsapp img:hover {
+        transform: none;
     }
 }
 

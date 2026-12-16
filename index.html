@@ -4,24 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prefabricado Samuel</title>
+    <title>Prefabricado Samuel | Casas prefabricadas</title>
+    <meta name="description" content="Casas prefabricadas y planos de vivienda en Costa Rica. Modelos desde ₡600.000, cajones sin divisiones y entregas. Cotiza por WhatsApp.">
+    <meta name="theme-color" content="#263746">
+    <script>document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="style.css">
+    <script src="menu.js" defer></script>
 </head>
 
 <body>
 
     <!-- ENCABEZADO -->
-    <header>
-        <nav class="navbar">
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navegación principal">
 
             <div class="marca">
                 <img src="Logo Prefabricado Samuel en Transparencia.png" alt="Logo Prefabricado Samuel"
                     class="logo-image">
 
                 <span>Prefabricado Samuel</span>
-            </div>
+            </a>
 
-            <ul class="nav-links">
+            <button class="menu-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="menu-principal"
+                    aria-label="Abrir menú">
+                <span class="menu-icon" aria-hidden="true"></span>
+            </button>
+
+            <ul class="nav-links" id="menu-principal">
                 <li><a href="#hero">Inicio</a></li>
                 <li><a href="#planos">Planos de casa</a></li>
                 <li><a href="#cajones">Cajones sin divisiones</a></li>
@@ -32,8 +44,18 @@
         </nav>
     </header>
 
-    <!-- PÁGINA PRINCIPAL -->
     <main>
+
+        <noscript>
+            <div class="noscript">
+                <p>Activa JavaScript para ver el catálogo actualizado.</p>
+                <p>
+                    Teléfono: <a href="tel:+50662694744">6269-4744</a>
+                    · WhatsApp: <a href="https://wa.me/50662694744">escríbenos</a>
+                    · Correo: <a href="mailto:prefabricadossamuel@gmail.com">prefabricadossamuel@gmail.com</a>
+                </p>
+            </div>
+        </noscript>
 
         <!-- INICIO CON VIDEO -->
         <section id="hero" class="hero">
@@ -44,9 +66,9 @@
             </video>
 
             <div class="hero-content">
-                <h1>Encuentra tu casa ideal</h1>
-                <p>Los mejores planos de casas prefabricadas</p>
-                <a href="#planos" class="cta-button">Ver planos</a>
+                <h1 id="hero-title">Encuentra tu casa ideal</h1>
+                <p id="hero-subtitle">Los mejores planos de casas prefabricadas</p>
+                <a href="#planos" class="cta-button" id="hero-cta">Ver planos</a>
             </div>
 
         </section>
@@ -115,7 +137,7 @@
         </section>
 
         <!-- PROMOCIONES -->
-        <section id="promociones" class="promociones">
+        <section id="promociones" class="promociones" hidden>
 
             <div class="promociones-contenido">
 
@@ -125,16 +147,11 @@
 
                 <div class="promocion-texto">
 
-                    <span class="promocion-etiqueta">
-                        PROMOCIÓN ESPECIAL DICIEMBRE
-                    </span>
+                    <span class="promocion-etiqueta" id="promo-badge"></span>
 
-                    <h2>¡Tenemos una promoción para ti!</h2>
+                    <h2 id="promo-title"></h2>
 
-                    <p>
-                        Consulta nuestra promoción y descubre cómo podemos
-                        ayudarte a construir tu proyecto.
-                    </p>
+                    <p id="promo-text"></p>
 
                     <a href="https://wa.me/50662694744?text=Hola,%20quiero%20información%20sobre%20la%20promoción."
                         target="_blank" class="promocion-boton">
@@ -150,9 +167,9 @@
         <!-- PRESENTACIÓN DE PLANOS -->
         <section id="planos" class="presentacion">
 
-            <h2>Nuestros planos de casas</h2>
+            <h2 id="about-title">Nuestros planos de casas</h2>
 
-            <p>Encuentra el diseño ideal para construir tu hogar.</p>
+            <p id="about-text">Encuentra el diseño ideal para construir tu hogar.</p>
 
             <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200"
                 alt="Casa prefabricada moderna">
@@ -350,40 +367,11 @@
         <!-- CONTACTO -->
         <section id="contacto" class="contacto">
 
-            <h2>Contáctanos</h2>
+            <h2 id="contact-title">Contáctanos</h2>
 
-            <p>Estamos para ayudarte con tu proyecto.</p>
+            <p id="contact-subtitle">Estamos para ayudarte con tu proyecto.</p>
 
-            <div class="contacto-info">
-
-                <div class="contacto-card">
-                    <h3>Teléfono</h3>
-                    <p>6269-4744</p>
-                    <a href="tel:+50662694744">Llamar ahora</a>
-                </div>
-
-                <div class="contacto-card">
-                    <h3>WhatsApp</h3>
-                    <p>Escríbenos directamente.</p>
-                    <a href="https://wa.me/50662694744" target="_blank">
-                        Enviar mensaje
-                    </a>
-                </div>
-
-                <div class="contacto-card">
-                    <h3>Correo electrónico</h3>
-                    <p>Escríbenos a nuestro correo oficial.</p>
-                    <a href="mailto:prefabricadossamuel@gmail.com" target="_blank">
-                        Enviar mensaje
-                    </a>
-                </div>
-
-                <div class="contacto-card">
-                    <h3>Facebook</h3>
-                    <p>Enlace de Facebook por agregar.</p>
-                </div>
-
-            </div>
+            <div class="contacto-info" id="contacto-info"></div>
 
         </section>
 
@@ -398,8 +386,10 @@
 
     <!-- PIE DE PÁGINA -->
     <footer>
-        <p>&copy; Prefabricado Samuel. Todos los derechos reservados.</p>
+        <p id="footer-text">&copy; Prefabricado Samuel. Todos los derechos reservados.</p>
     </footer>
+
+    <script type="module" src="js/main.js"></script>
 
 </body>
 
