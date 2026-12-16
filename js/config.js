@@ -4,5 +4,5 @@
 // La anon key es pública: la protección real está en las políticas RLS.
 // Nunca pongas aquí la clave service_role.
 
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+export const SUPABASE_URL = 'https://xcubeizouqbtwjxachck.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_jPR0EIL0fs23Y_XTeiJfjQ_d0lfESLj';
