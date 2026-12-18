@@ -8,7 +8,7 @@
     <meta name="description" content="Casas prefabricadas y planos de vivienda en Costa Rica. Modelos desde ₡600.000, cajones sin divisiones y entregas. Cotiza por WhatsApp.">
     <meta name="theme-color" content="#263746">
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=video-layer-fix">
     <script src="menu.js" defer></script>
 </head>
 
@@ -60,7 +60,7 @@
         <!-- INICIO CON VIDEO -->
         <section id="hero" class="hero">
 
-            <video class="hero-video" autoplay muted loop playsinline>
+            <video id="hero-video" class="hero-video" autoplay muted loop playsinline>
                 <source src="IMG_8436.MOV" type="video/mp4">
                 Tu navegador no puede reproducir este video.
             </video>
@@ -78,7 +78,7 @@
 
             <h2>Nuestros modelos destacados</h2>
 
-            <div class="destacados-grid">
+            <div id="destacados-grid" class="destacados-grid">
 
                 <div class="destacado-card">
                     <img src="diseño.jpg" alt="Casa de 42 metros cuadrados">
@@ -181,7 +181,7 @@
 
             <h2>Planos de casas</h2>
 
-            <div class="planos-container">
+            <div id="catalogo-grid" class="planos-container">
 
                 <!-- CASA 42 METROS -->
                 <div class="plano-card" id="casa-42">
@@ -267,7 +267,7 @@
 
             <p>Conoce nuestros modelos de cajones prefabricados.</p>
 
-            <div class="cajones-container">
+            <div id="cajones-grid" class="cajones-container">
 
                 <div class="cajon-card">
 
@@ -309,7 +309,7 @@
 
             <p>Conoce algunos de nuestros proyectos y entregas.</p>
 
-            <div class="trabajos-container">
+            <div id="trabajos-grid" class="trabajos-container">
 
                 <div class="trabajo-card">
                     <img src="tapia con curvas.jpg" alt="Tapia con curvas">

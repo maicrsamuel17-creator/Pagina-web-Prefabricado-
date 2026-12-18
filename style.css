@@ -133,6 +133,8 @@ header {
 /* INICIO */
 
 .hero {
+    position: relative;
+    isolation: isolate;
     min-height: 450px;
     background: linear-gradient(
         rgba(23, 35, 45, 0.65),
@@ -156,7 +158,8 @@ header {
 .hero-video {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: -1;
+    pointer-events: none;
     width: 100%;
     height: 100%;
     object-fit: cover;
