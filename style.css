@@ -1,14 +1,15 @@
+
 /* ==========================================================================
-   Prefabricado Samuel — hoja de estilos única
-   Sitio estático: editar directamente, sin build ni preprocesador.
+   PREFABRICADO SAMUEL — STYLE.CSS
+   Diseño original corregido y organizado
    ========================================================================== */
 
 :root {
     --color-navy: #263746;
     --color-navy-dark: #17232d;
-    --color-gold: #c58b36;       /* acento decorativo */
-    --color-gold-dark: #a06a1e;  /* fondo de botón con texto blanco (4.6:1) */
-    --color-gold-text: #8a5a18;  /* texto dorado sobre fondo claro (5.9:1) */
+    --color-gold: #c58b36;
+    --color-gold-dark: #a06a1e;
+    --color-gold-text: #8a5a18;
     --color-price: #b47b2b;
     --color-bg: #f5f5f5;
     --color-surface: #ffffff;
@@ -16,6 +17,14 @@
     --color-text: #222222;
     --color-muted: #5f5f5f;
     --color-line: #dde3e8;
+
+    --azul: #263746;
+    --azul-oscuro: #17232d;
+    --dorado: #c58b36;
+    --dorado-oscuro: #a06a1e;
+    --blanco: #ffffff;
+    --gris: #f5f5f5;
+    --gris-seccion: #e9edf0;
 
     --radius-sm: 5px;
     --radius-md: 10px;
@@ -26,7 +35,6 @@
     --font-sans: Arial, Helvetica, sans-serif;
     --transition: 0.3s ease;
 }
-
 
 /* CONFIGURACIÓN GENERAL */
 
@@ -65,17 +73,6 @@ section {
     outline-offset: 3px;
 }
 
-/* COLORES PRINCIPALES */
-:root {
-    --azul: #263746;
-    --azul-oscuro: #17232d;
-    --dorado: #D99A32;
-    --dorado-oscuro: #b77a20;
-    --blanco: #ffffff;
-    --gris: #f5f5f5;
-    --gris-seccion: #e9edf0;
-}
-
 /* ENCABEZADO */
 
 header {
@@ -100,10 +97,9 @@ header {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: var(--color-navy);
+    color: var(--azul);
     font-size: 20px;
     font-weight: bold;
-    color: var(--azul);
 }
 
 .logo-image {
@@ -114,6 +110,7 @@ header {
 
 .nav-links {
     display: flex;
+    align-items: center;
     gap: 25px;
     list-style: none;
 }
@@ -122,7 +119,6 @@ header {
     text-decoration: none;
     color: var(--azul);
     font-weight: bold;
-    text-decoration: none;
     transition: color var(--transition);
 }
 
@@ -130,26 +126,58 @@ header {
     color: var(--dorado);
 }
 
+/* BOTÓN DEL MENÚ MÓVIL */
+
+.menu-toggle {
+    display: none;
+    background: var(--azul);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+.menu-icon {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: white;
+    position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 22px;
+    height: 2px;
+    background: white;
+}
+
+.menu-icon::before {
+    top: -7px;
+}
+
+.menu-icon::after {
+    top: 7px;
+}
+
 /* INICIO */
 
 .hero {
-    min-height: 450px;
-    background: linear-gradient(
-        rgba(23, 35, 45, 0.65),
-        rgba(23, 35, 45, 0.65)
-    ),
-    url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600");
-
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
     min-height: 450px;
     padding: 40px 20px;
     overflow: hidden;
-    background: #333;
-    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(rgba(23, 35, 45, 0.65), rgba(23, 35, 45, 0.65)),
+        url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600") center / cover no-repeat;
+    color: white;
     text-align: center;
 }
 
@@ -166,6 +194,7 @@ header {
 .hero-content {
     position: relative;
     z-index: 2;
+    max-width: 800px;
 }
 
 .hero-content h1 {
@@ -180,21 +209,21 @@ header {
 
 .cta-button {
     display: inline-block;
-    background: var(--dorado);
+    background: var(--color-gold-dark);
     color: white;
     padding: 12px 30px;
     border-radius: var(--radius-sm);
-    background: var(--color-gold-dark);
-    color: #fff;
     font-weight: bold;
     text-decoration: none;
-    transition: background var(--transition);
+    transition: var(--transition);
 }
 
 .cta-button:hover {
-    background: var(--dorado-oscuro);
+    background: var(--dorado);
     transform: translateY(-2px);
 }
+
+/* MODELOS DESTACADOS */
 
 .destacados,
 .catalogo {
@@ -208,17 +237,22 @@ header {
 .catalogo h2 {
     margin-bottom: 35px;
     color: var(--azul);
+    font-size: 30px;
 }
 
 .destacados-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
 }
 
 .destacado-card {
+    background: white;
     padding-bottom: 25px;
-    transition: transform 0.3s, box-shadow 0.3s;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .destacado-card:hover {
@@ -248,6 +282,8 @@ header {
     font-weight: bold;
 }
 
+/* BOTONES DE TARJETAS */
+
 .destacado-card a,
 .plano-card a,
 .contacto-card a,
@@ -256,15 +292,22 @@ header {
     background: var(--azul);
     color: white;
     text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 5px;
+    font-weight: bold;
     transition: background var(--transition);
 }
 
-.destacado-card a {
+.destacado-card a,
+.plano-card a,
+.cajon-card a {
     margin-top: 15px;
-    transition: 0.3s;
 }
 
-.destacado-card a:hover {
+.destacado-card a:hover,
+.plano-card a:hover,
+.contacto-card a:hover,
+.cajon-card a:hover {
     background: var(--dorado);
 }
 
@@ -273,14 +316,13 @@ header {
 .presentacion {
     padding: 55px 20px;
     background: var(--gris-seccion);
+    text-align: center;
 }
 
 .presentacion h2 {
     font-size: 30px;
     color: var(--azul);
     margin-bottom: 10px;
-    color: var(--color-navy);
-    font-size: 30px;
 }
 
 .presentacion p {
@@ -301,17 +343,18 @@ header {
 
 .planos-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 30px;
-    align-items: start;
+    align-items: stretch;
 }
 
 .plano-card {
     padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    background: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
     scroll-margin-top: 100px;
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .plano-card:hover {
@@ -322,7 +365,6 @@ header {
 .plano-card h3 {
     color: var(--azul);
     margin: 15px 0 8px;
-    color: var(--color-navy);
     font-size: 21px;
 }
 
@@ -341,29 +383,208 @@ header {
     width: 100%;
     height: 230px;
     margin-bottom: 12px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
 }
 
-.plano-card a {
+/* PROMOCIONES */
+
+.promociones {
+    padding: 55px 25px;
+    background: white;
+}
+
+.promociones-contenido {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.promocion-imagen img {
+    width: 100%;
+    border-radius: var(--radius-md);
+}
+
+.promocion-texto h2 {
+    color: var(--azul);
+    margin: 15px 0;
+}
+
+.promocion-texto p {
+    color: var(--color-muted);
+}
+
+.promocion-boton {
     display: inline-block;
+    margin-top: 20px;
+    padding: 12px 22px;
     background: var(--azul);
     color: white;
     text-decoration: none;
-    padding: 11px 22px;
     border-radius: 5px;
-    margin-top: 12px;
-    transition: 0.3s;
 }
 
-.plano-card a:hover {
+/* CAJONES */
+
+.cajones {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 25px;
+    text-align: center;
+}
+
+.cajones h2 {
+    font-size: 30px;
+    color: var(--azul);
+    margin-bottom: 10px;
+}
+
+.cajones > p {
+    color: var(--color-muted);
+    margin-bottom: 30px;
+}
+
+.cajones-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.cajon-card {
+    background: white;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition);
+}
+
+.cajon-card:hover {
+    transform: translateY(-4px);
+}
+
+.cajon-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+}
+
+.cajon-card h3 {
+    color: var(--azul);
+    margin: 15px 0 8px;
+}
+
+.cajon-card p {
+    color: var(--color-muted);
+    margin: 8px 0;
+}
+
+/* TRABAJOS REALIZADOS */
+
+.trabajos {
+    padding: 60px 25px;
+    background: var(--gris-seccion);
+    text-align: center;
+}
+
+.trabajos h2 {
+    color: var(--azul);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.trabajos > p {
+    color: var(--color-muted);
+    margin-bottom: 30px;
+}
+
+.trabajos-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.trabajo-card {
+    background: white;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.trabajo-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.trabajo-card h3 {
+    color: var(--azul);
+    margin: 15px 10px 5px;
+}
+
+.trabajo-card p {
+    color: var(--color-muted);
+    padding: 0 10px 15px;
+}
+
+/* UBICACIÓN */
+
+.ubicacion {
+    padding: 55px 20px;
+    background: white;
+    text-align: center;
+}
+
+.ubicacion h2 {
+    color: var(--azul);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.ubicacion > p {
+    color: var(--color-muted);
+    margin-bottom: 25px;
+}
+
+.mapa {
+    max-width: 900px;
+    margin: auto;
+}
+
+.mapa iframe {
+    width: 100%;
+    height: 400px;
+    border: 0;
+    border-radius: var(--radius-md);
+}
+
+.boton-ubicacion {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: var(--azul);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.boton-ubicacion:hover {
     background: var(--dorado);
 }
 
 /* CONTACTO */
 
 .contacto {
-    background: var(--gris-seccion);
-    padding: 55px 20px;
     background: var(--color-band);
+    padding: 55px 20px;
     text-align: center;
 }
 
@@ -371,8 +592,6 @@ header {
     color: var(--azul);
     font-size: 30px;
     margin-bottom: 10px;
-    color: var(--color-navy);
-    font-size: 30px;
 }
 
 .contacto > p {
@@ -388,6 +607,18 @@ header {
     margin: 35px auto 0;
 }
 
+.contacto-card {
+    background: white;
+    padding: 25px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.contacto-card p {
+    margin-bottom: 18px;
+    color: var(--color-muted);
+}
+
 .contacto button {
     background: var(--azul);
     color: white;
@@ -396,19 +627,14 @@ header {
     border-radius: 5px;
     font-size: 16px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: var(--transition);
 }
 
 .contacto button:hover {
     background: var(--dorado);
 }
 
-.contacto-card p {
-    margin-bottom: 18px;
-    color: var(--color-muted);
-}
-
-/* WHATSAPP */
+/* WHATSAPP FLOTANTE */
 
 .whatsapp {
     position: fixed;
@@ -424,6 +650,10 @@ header {
     transition: transform var(--transition);
 }
 
+.whatsapp:hover img {
+    transform: scale(1.1);
+}
+
 /* PIE DE PÁGINA */
 
 footer {
@@ -434,25 +664,52 @@ footer {
     border-top: 4px solid var(--dorado);
 }
 
-/* ADAPTACIÓN A CELULARES */
+/* MENSAJE SIN JAVASCRIPT */
+
+.noscript {
+    padding: 15px;
+    background: var(--gris-seccion);
+    text-align: center;
+}
+
+/* ADAPTACIÓN A TABLET Y CELULAR */
+
 @media (max-width: 768px) {
+
     .navbar {
-        flex-direction: column;
+        flex-wrap: wrap;
         padding: 12px;
     }
 
+    .menu-toggle {
+        display: block;
+    }
+
     .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
         gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 400px;
     }
 
     .hero-content h1 {
         font-size: 30px;
     }
 
-    .destacados-grid {
-        grid-template-columns: 1fr;
+    .destacados-grid,
+    .cajones-container,
+    .trabajos-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .planos-container {
@@ -464,13 +721,25 @@ footer {
     }
 
     .plano-card img {
-        height: 200px;
+        height: 230px;
+    }
+
+    .promociones-contenido {
+        grid-template-columns: 1fr;
     }
 }
 
+/* CELULARES PEQUEÑOS */
+
 @media (max-width: 450px) {
+
     .marca {
         font-size: 17px;
+    }
+
+    .logo-image {
+        width: 45px;
+        height: 45px;
     }
 
     .nav-links {
@@ -478,505 +747,35 @@ footer {
         font-size: 14px;
     }
 
-    .hero-content h1 {
-        font-size: 26px;
-    }
-
-    .destacados h2,
-    .catalogo h2,
-    .presentacion h2,
-    .contacto h2 {
-        font-size: 25px;
-    }
-}
-
-/* TRABAJOS REALIZADOS */
-
-.trabajos {
-    padding: 60px 20px;
-    background: var(--color-bg);
-    text-align: center;
-}
-
-.trabajos h2 {
-    margin-bottom: 10px;
-    color: var(--azul);
-}
-
-.trabajos > p {
-    margin-bottom: 30px;
-    color: var(--color-muted);
-}
-
-.trabajos-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 25px;
-    max-width: 1200px;
-    margin: auto;
-}
-
-.trabajo-card {
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.trabajo-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(38, 55, 70, 0.16);
-}
-
-.trabajo-card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-}
-
-.trabajo-card h3 {
-    margin: 15px 10px 5px;
-    color: var(--azul);
-}
-
-.trabajo-card p {
-    padding-bottom: 18px;
-    color: var(--color-muted);
-}
-
-/* CAJONES DE CASA SIN DIVISIONES */
-
-.contacto-card {
-    background: white;
-    padding: 25px 15px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.contacto-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(38, 55, 70, 0.15);
-}
-
-.contacto-card h3 {
-    color: var(--azul);
-    margin-bottom: 12px;
-}
-
-.cajones-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 350px));
-    justify-content: center;
-    gap: 25px;
-}
-
-.contacto-card a {
-    display: inline-block;
-    background: var(--azul);
-    color: white;
-    padding: 10px 18px;
-    border-radius: 5px;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.contacto-card a:hover {
-    background: var(--dorado);
-}
-
-.cajon-card h3 {
-    margin: 18px 10px 8px;
-    color: var(--color-navy);
-    font-size: 22px;
-}
-
-.cajon-card p {
-    margin-bottom: 15px;
-    padding: 0 15px;
-    color: var(--color-muted);
-}
-
-/* PROMOCIONES */
-
-.promociones {
-    padding: 65px 20px;
-    background: linear-gradient(135deg, var(--azul), var(--azul-oscuro));
-}
-
-.promociones-contenido {
-    display: flex;
-    align-items: center;
-    gap: 35px;
-    max-width: 1100px;
-    margin: auto;
-    padding: 30px;
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
-}
-
-.promocion-imagen {
-    flex: 1;
-    min-width: 0;
-}
-
-.promocion-imagen img {
-    width: 100%;
-    height: 350px;
-    border-radius: var(--radius-md);
-    object-fit: cover;
-}
-
-.promocion-texto {
-    flex: 1;
-    text-align: center;
-}
-
-.promocion-etiqueta {
-    display: inline-block;
-    margin-bottom: 15px;
-    padding: 8px 16px;
-    border-radius: 20px;
-    background: var(--dorado);
-    color: var(--azul);
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.promocion-texto h2 {
-    margin-bottom: 15px;
-    color: var(--azul);
-}
-
-.promocion-texto p {
-    margin-bottom: 25px;
-    color: var(--color-muted);
-    line-height: 1.6;
-}
-
-.promocion-boton {
-    display: inline-block;
-    padding: 13px 24px;
-    border-radius: 6px;
-    background: var(--azul);
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: bold;
-    text-decoration: none;
-    transition: background var(--transition), transform var(--transition);
-}
-
-.promocion-boton:hover {
-    background: var(--dorado-oscuro);
-    transform: translateY(-2px);
-}
-
-/* PROMOCIONES EN CELULARES */
-@media (max-width: 700px) {
-    .promociones {
-        padding: 40px 15px;
-    }
-
-    .destacado-card:hover,
-    .contacto-card:hover,
-    .trabajo-card:hover,
-    .cajon-card:hover {
-        transform: translateY(-5px);
-    }
-
-    .destacado-card a:hover,
-    .plano-card a:hover,
-    .contacto-card a:hover,
-    .cajon-card a:hover {
-        background: var(--color-gold-dark);
-    }
-
-    .cta-button:hover,
-    .promocion-boton:hover {
-        background: var(--color-gold-dark);
-    }
-
-    .promocion-boton:hover {
-        transform: translateY(-2px);
-    }
-
-    .whatsapp img:hover {
-        transform: scale(1.1);
-    }
-}
-
-/* ADAPTACIÓN A TABLETS Y CELULARES */
-
-.cajones h2 {
-    font-size: 30px;
-    margin-bottom: 10px;
-    color: var(--azul);
-}
-
-    html.js .menu-toggle {
-        display: inline-flex;
-    }
-
-    html.js .nav-links {
-        position: absolute;
-        top: 100%;
-        right: 0;
-        left: 0;
-        display: none;
-        flex-direction: column;
-        gap: 0;
-        padding: 6px 20px 14px;
-        border-top: 1px solid var(--color-line);
-        background: var(--color-surface);
-        box-shadow: 0 12px 18px rgba(0, 0, 0, 0.12);
-    }
-
-.cajon-card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
-    padding-bottom: 25px;
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.cajon-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(38, 55, 70, 0.16);
-}
-
-    html.js .nav-links li:last-child a {
-        border-bottom: 0;
-    }
-
-.cajon-card h3 {
-    color: var(--azul);
-    font-size: 22px;
-    margin: 18px 10px 8px;
-}
-
-    html:not(.js) .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px 16px;
-        font-size: 14px;
-    }
-
-    html:not(.js) {
-        --header-height: 150px;
-    }
-}
-
-.cajon-card a {
-    display: inline-block;
-    background: var(--azul);
-    color: white;
-    text-decoration: none;
-    padding: 11px 22px;
-    border-radius: 5px;
-    margin-top: 10px;
-    transition: 0.3s;
-}
-
-.cajon-card a:hover {
-    background: var(--dorado);
-}
-
-/* CAJONES DE CASA SIN DIVISIONES */
-
-.cajones {
-    max-width: 1200px;
-    margin: auto;
-    padding: 60px 25px;
-    text-align: center;
-    background: #f5f5f5;
-}
-
-.cajones h2 {
-    font-size: 30px;
-    margin-bottom: 10px;
-    color: var(--azul);
-}
-
-.cajones > p {
-    color: #666;
-    margin-bottom: 35px;
-}
-
-.cajones-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 350px));
-    justify-content: center;
-    align-items: start;
-    gap: 30px;
-}
-
-.cajon-card {
-    width: 100%;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
-    padding-bottom: 25px;
-    transition: transform 0.3s, box-shadow 0.3s;
-    margin-bottom: 10px;
-}
-
-.cajon-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(38, 55, 70, 0.16);
-}
-
-.cajon-card img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    display: block;
-}
-
-.cajon-card h3 {
-    color: var(--azul);
-    font-size: 22px;
-    margin: 18px 10px 8px;
-}
-
-.cajon-card p {
-    color: #666;
-    padding: 0 15px;
-    margin-bottom: 15px;
-}
-
-.cajon-card .precio {
-    color: var(--dorado-oscuro);
-    font-size: 22px;
-    font-weight: bold;
-}
-
-.cajon-card a {
-    display: inline-block;
-    background: var(--azul);
-    color: white;
-    text-decoration: none;
-    padding: 11px 22px;
-    border-radius: 5px;
-    margin-top: 10px;
-    transition: 0.3s;
-}
-
-.cajon-card a:hover {
-    background: var(--dorado);
-}
-
-/* CAJONES EN CELULARES */
-
-@media (max-width: 450px) {
-
-    .cajones h2 {
-        font-size: 25px;
-    }
-
-    .cajon-card img {
-        height: 220px;
-    }
-
-}
-
-
-/* CAJONES EN CELULARES */
-@media (max-width: 450px) {
-    .marca {
-        font-size: 17px;
-    }
-
-    .nav-links {
-        gap: 12px;
-        font-size: 15px;
+    .hero {
+        min-height: 350px;
     }
 
     .hero-content h1 {
         font-size: 26px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .destacados-grid,
+    .cajones-container,
+    .trabajos-container {
+        grid-template-columns: 1fr;
     }
 
     .destacados h2,
     .catalogo h2,
     .presentacion h2,
     .contacto h2,
+    .cajones h2,
     .trabajos h2,
-    .cajones h2 {
+    .ubicacion h2 {
         font-size: 25px;
     }
 
-    .contacto-info {
-        grid-template-columns: 1fr;
+    .mapa iframe {
+        height: 300px;
     }
-
-    .cajon-card img {
-        height: 220px;
-    }
-
-    html:not(.js) {
-        --header-height: 190px;
-    }
-}
-
-/* MOVIMIENTO REDUCIDO */
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-    }
-
-    .destacado-card:hover,
-    .contacto-card:hover,
-    .trabajo-card:hover,
-    .cajon-card:hover,
-    .promocion-boton:hover,
-    .whatsapp img:hover {
-        transform: none;
-    }
-}
-
-/* UBICACIÓN */
-.ubicacion {
-    padding: 50px 20px;
-    text-align: center;
-    background: #f5f5f5;
-}
-
-.ubicacion h2 {
-    color: #263746;
-    margin-bottom: 15px;
-}
-
-.ubicacion p {
-    margin-bottom: 25px;
-}
-
-.mapa {
-    max-width: 1000px;
-    margin: 0 auto 25px;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.boton-ubicacion {
-    display: inline-block;
-    background: #263746;
-    color: white;
-    padding: 12px 25px;
-    border-radius: 6px;
-    text-decoration: none;
-}
-
-.boton-ubicacion:hover {
-    background: #40566a;
 }
