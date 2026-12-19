@@ -37,7 +37,7 @@ El seed inserta el contenido actual y usa las imágenes locales del repositorio 
 
 ```sql
 insert into public.profiles (id, role)
-values ('UUID-DEL-USUARIO', 'admin')
+values ('0f0d797d-81c0-4f76-b1d5-9061c851f1ad', 'admin')
 on conflict (id) do update set role = 'admin';
 ```
 
